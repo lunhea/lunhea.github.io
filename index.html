@@ -133,16 +133,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- hero (photo carousel) ---------- */
 .hero{position:relative;overflow:hidden;background:var(--oat);color:var(--ot-ink);min-height:clamp(540px,68vh,700px);display:flex;align-items:center}
-.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slides{
+  position:absolute;inset:0 0 0 auto;width:min(64%,1320px);z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%);
+}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
 .slide.is-active{opacity:1}
 .slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
 .slide.is-active img{animation:heroZoom 9s ease-out forwards}
-.slide img.p1{object-position:center 62%}
+.slide img.p1{object-position:center 58%}
 .slide img.p2{object-position:center 46%}
 .slide img.p3{object-position:center 52%}
-.slide img.p4{object-position:center 50%}
-.slide img.p5{object-position:center 50%}
+.slide img.p4{object-position:center 52%}
+.slide img.p5{object-position:center 54%}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
 .hero-veil{
   position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -176,7 +180,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dot:hover{background:rgba(38,42,32,.45)}
 .dot.is-active{background:var(--olive);transform:scale(1.2)}
 .dot:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.hero-cap{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(14px,2vw,24px);z-index:2;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.94);text-shadow:0 1px 16px rgba(0,0,0,.6);transition:opacity .35s ease}
+.hero-cap{position:absolute;right:clamp(14px,3.4vw,38px);bottom:clamp(12px,1.8vw,22px);z-index:2;font-size:10.5px;letter-spacing:.14em;color:rgba(255,255,255,.95);background:rgba(24,32,22,.42);backdrop-filter:blur(6px);padding:6px 11px 5px;border-radius:2px;transition:opacity .35s ease}
 @media (max-width:900px){
   .hero{min-height:clamp(540px,78svh,660px)}
   .hero h1{max-width:560px}
@@ -200,7 +204,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       linear-gradient(90deg, rgba(239,234,221,.9) 0%, rgba(239,234,221,0) 70%);
   }
   .btn-olive{width:100%}
-  .hero-cap{right:auto;left:20px;bottom:16px;font-size:10px}
+  .hero-slides{inset:0;width:auto;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 26%,#000 54%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.45) 26%,#000 54%);
+  }
+  .hero-cap{right:auto;left:20px;bottom:14px;font-size:10px}
 }
 @media (prefers-color-scheme: dark){
   .hero-veil{
@@ -282,13 +290,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .why-story figure{order:-1}
   .why-story img{aspect-ratio:5/4}
 }
-
-/* ---------- field band ---------- */
-.field{background:var(--oat)}
-.field figure{margin:0;position:relative;overflow:hidden}
-.field img{width:100%;height:clamp(230px,40vw,520px);object-fit:cover;object-position:center 66%}
-.field figcaption{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(12px,1.8vw,20px);font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.55)}
-@media (max-width:700px){ .field img{height:clamp(210px,54vw,330px);object-position:center 60%} }
 
 /* ---------- section head ---------- */
 .sec-head{display:flex;gap:clamp(14px,3vw,34px);align-items:flex-start;margin-bottom:clamp(32px,5vw,56px)}
@@ -559,9 +560,9 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
     <div class="hero-slides" aria-hidden="true">
       <div class="slide is-active"><img class="p1" src="assets/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high"></div>
       <div class="slide"><img class="p2" src="assets/fruit-branch.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p3" src="assets/sapling-hand.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p4" src="assets/field-rows.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p5" src="assets/graft.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p3" src="assets/field-rows.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p4" src="assets/sapling-load.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p5" src="assets/hero-portrait.jpg" alt="" width="760" height="1004" loading="lazy"></div>
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-in">
@@ -683,14 +684,6 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
         </figure>
       </div>
     </div>
-  </section>
-
-  <!-- FIELD -->
-  <section class="field" aria-label="농원 전경">
-    <figure>
-      <img src="assets/field-young.jpg" alt="이랑을 따라 심긴 어린 사과 묘목밭과 뒤편 산 — 경산 우리농원" width="900" height="675" loading="lazy">
-      <figcaption>이랑을 따라 심은 자근묘 · 2026. 10.</figcaption>
-    </figure>
   </section>
 
   <!-- VARIETIES -->
@@ -1060,7 +1053,7 @@ render('all');
   const slides = Array.from(hero.querySelectorAll('.slide'));
   const dots = Array.from(hero.querySelectorAll('.dot'));
   const cap = hero.querySelector('.hero-cap');
-  const CAPS = ['경산 우리농원 묘목밭 · 2026. 11.','익어가는 사과 · 2026. 9.','뿌리와 접목부를 확인 · 2026. 10.','지주를 세운 과원 · 2026. 11.','겨울 접목 작업 · 2024. 1.'];
+  const CAPS = ['경산 우리농원 묘목밭 · 2026. 11.','익어가는 사과 · 2026. 9.','지주를 세운 과원 · 2026. 11.','상차를 마친 묘목 · 2026. 3.','묘목밭과 마을 · 2026. 10.'];
   if (slides.length < 2 || !dots.length) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   let i = 0, timer = null;
