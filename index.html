@@ -211,10 +211,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .vcard{
   background:var(--card);color:var(--ink);border-radius:var(--radius);
-  padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;
+  padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;
   border:1px solid transparent;
 }
 [data-theme="dark"] .vcard{background:var(--card)}
+.vmedia{margin:0;aspect-ratio:4/3;background:#e5ddc9;overflow:hidden;position:relative}
+.vmedia img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.vcard:hover .vmedia img{transform:scale(1.035)}
+.vbody{padding:20px 22px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
 .vtop{display:flex;align-items:flex-start;gap:10px}
 .apple{width:22px;height:22px;flex:none;margin-top:2px;color:var(--c)}
 .vtop h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}
@@ -237,7 +241,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){ .vgrid{grid-template-columns:1fr 1fr} }
 @media (max-width:620px){
   .vgrid{grid-template-columns:1fr;gap:10px}
-  .vcard{padding:20px}
+  .vbody{padding:18px 20px}
   .vnotes{font-size:13px}
 }
 
@@ -759,41 +763,45 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
 document.documentElement.classList.add('js');
 
 const VARIETIES = [
-  {name:'골든볼', tag:'8월에 익는 노란 사과', months:[8], harvest:'8월 상·중순', weight:'약 275g', brix:'14.8', acid:'0.51', keep:'중', color:'#dfb63c',
+  {name:'골든볼', tag:'8월에 익는 노란 사과', months:[8], harvest:'8월 상·중순', weight:'약 275g', brix:'14.8', acid:'0.51', keep:'중', color:'#dfb63c', img:'assets/variety-goldenball.jpg',
    notes:['노란색 과피의 여름사과','새콤달콤하고 아삭한 식감']},
-  {name:'홍로', tag:'추석 대표 사과', months:[8,9], harvest:'8월 하순 ~ 9월 상순', weight:'약 300g', brix:'14~15', acid:'0.25~0.31', keep:'중', color:'#b63a30',
+  {name:'홍로', tag:'추석 대표 사과', months:[8,9], harvest:'8월 하순 ~ 9월 상순', weight:'약 300g', brix:'14~15', acid:'0.25~0.31', keep:'중', color:'#b63a30', img:'assets/variety-hongro.jpg',
    notes:['추석 대표 사과 품종','단맛이 강하고 착색이 우수']},
-  {name:'아리수', tag:'단단하고 깔끔한 맛', months:[9], harvest:'9월 상순', weight:'약 285g', brix:'14~15', acid:'0.33', keep:'중', color:'#bf382c',
+  {name:'아리수', tag:'단단하고 깔끔한 맛', months:[9], harvest:'9월 상순', weight:'약 285g', brix:'14~15', acid:'0.33', keep:'중', color:'#bf382c', img:'assets/variety-arisu.jpg',
    notes:['착색이 우수하고 단단한 과육','깔끔한 맛으로 인기 많은 품종']},
-  {name:'이지플', tag:'고당도 신품종', months:[9], harvest:'9월 상·중순', weight:'약 338g', brix:'16.7', acid:'0.41', keep:'중', color:'#c2342c',
+  {name:'이지플', tag:'고당도 신품종', months:[9], harvest:'9월 상·중순', weight:'약 338g', brix:'16.7', acid:'0.41', keep:'중', color:'#c2342c', img:'assets/variety-ijipl.jpg',
    notes:['고당도 신품종','맛이 진하고 착색이 우수']},
-  {name:'시나노골드', tag:'황금빛, 높은 당도', months:[9], harvest:'9월 하순', weight:'300~400g', brix:'14~16', acid:'0.35', keep:'상', color:'#dcc257',
+  {name:'시나노골드', tag:'황금빛, 높은 당도', months:[9], harvest:'9월 하순', weight:'300~400g', brix:'14~16', acid:'0.35', keep:'상', color:'#dcc257', img:'assets/variety-shinanogold.jpg', pos:'50% 58%',
    notes:['황금빛 과피, 높은 당도','아삭하고 단맛·산미의 조화가 우수']},
-  {name:'감홍', tag:'진한 맛과 향', months:[10], harvest:'10월 상·중순', weight:'350~400g', brix:'15~17', acid:'0.40', keep:'중', color:'#8f2d26',
+  {name:'감홍', tag:'진한 맛과 향', months:[10], harvest:'10월 상·중순', weight:'350~400g', brix:'15~17', acid:'0.40', keep:'중', color:'#8f2d26', img:'assets/variety-gamhong.jpg',
    notes:['대과형, 고당도 품종','진한 맛과 향이 매력적']},
-  {name:'후브락스', tag:'후지계 착색 품종', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'15~17', acid:'0.34', keep:'상', color:'#8a232a',
+  {name:'후브락스', tag:'후지계 착색 품종', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'15~17', acid:'0.34', keep:'상', color:'#8a232a', img:'assets/variety-hubrax.jpg',
    notes:['대과형, 착색과 상품성 우수','식감이 좋고 저장성이 뛰어남']},
-  {name:'미야비', tag:'아삭한 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~17', acid:'0.40', keep:'상', color:'#9b2b25',
+  {name:'미야비', tag:'아삭한 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~17', acid:'0.40', keep:'상', color:'#9b2b25', img:'assets/variety-miyabi.jpg',
    notes:['후지계 품종, 착색이 우수','아삭한 식감과 높은 당도']},
-  {name:'미얀마', tag:'대과형 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~16', acid:'0.34', keep:'상', color:'#7c1f1b',
+  {name:'미얀마', tag:'대과형 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~16', acid:'0.34', keep:'상', color:'#7c1f1b', img:'assets/variety-myanmar.jpg',
    notes:['후지계 품종, 대과형','맛이 좋고 저장성이 우수']}
 ];
 
 const APPLE_SVG = '<svg class="apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 7.6c1.1-1.7 3-2.1 4.2-1.7.1 1.7-1.1 3-2.6 3.3-.7.1-1.3 0-1.9-.3z" opacity=".75"/><path d="M11.9 8.3c-2.9-2-7 .1-7 4.4 0 4.1 2.7 7.1 4.6 7.1.8 0 1.6-.4 2.4-.4s1.6.4 2.4.4c1.9 0 4.6-3 4.6-7.1 0-4.3-4.1-6.4-7-4.4z"/></svg>';
 
 function card(v){
+  const pos = v.pos ? ` style="object-position:${v.pos}"` : '';
   return `<article class="vcard" style="--c:${v.color}">
-    <div class="vtop">${APPLE_SVG}
-      <div><h3>${v.name}</h3><p class="vtag">${v.tag}</p></div>
-      <span class="keep" data-k="${v.keep}">저장성 ${v.keep}</span>
+    <figure class="vmedia"><img src="${v.img}" alt="${v.name} 사과" width="800" height="600" loading="lazy" decoding="async"${pos}></figure>
+    <div class="vbody">
+      <div class="vtop">${APPLE_SVG}
+        <div><h3>${v.name}</h3><p class="vtag">${v.tag}</p></div>
+        <span class="keep" data-k="${v.keep}">저장성 ${v.keep}</span>
+      </div>
+      <p class="harvest">수확 <b>${v.harvest}</b></p>
+      <dl class="specs">
+        <div><dt>과중</dt><dd>${v.weight}</dd></div>
+        <div><dt>당도 °Bx</dt><dd>${v.brix}</dd></div>
+        <div><dt>산도 %</dt><dd>${v.acid}</dd></div>
+      </dl>
+      <ul class="vnotes">${v.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
     </div>
-    <p class="harvest">수확 <b>${v.harvest}</b></p>
-    <dl class="specs">
-      <div><dt>과중</dt><dd>${v.weight}</dd></div>
-      <div><dt>당도 °Bx</dt><dd>${v.brix}</dd></div>
-      <div><dt>산도 %</dt><dd>${v.acid}</dd></div>
-    </dl>
-    <ul class="vnotes">${v.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
   </article>`;
 }
 
