@@ -1075,7 +1075,10 @@ render('all');
     i = (n + slides.length) % slides.length;
     slides.forEach((s,k)=>s.classList.toggle('is-active', k === i));
     dots.forEach((d,k)=>{ d.classList.toggle('is-active', k === i); d.setAttribute('aria-pressed', String(k === i)); });
-    if (cap) cap.textContent = CAPS[i] || '';
+    if (cap){
+      const at = i;
+      setTimeout(() => { if (at === i) cap.textContent = CAPS[at] || ''; }, 420);
+    }
   };
   const stop = () => { if (timer){ clearInterval(timer); timer = null; } };
   const start = () => { if (reduce.matches) return; stop(); timer = setInterval(() => show(i + 1), 4800); };
