@@ -131,24 +131,99 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .head-tel:hover svg{color:var(--on-dark)}
 @media (max-width:880px){ .head-nav{display:none} .brand span{display:none} }
 
-/* ---------- hero ---------- */
-.hero{position:relative;background:var(--oat);color:var(--ot-ink);overflow:hidden}
-.hero-in{max-width:var(--max);margin:0 auto;padding:clamp(60px,8.4vw,114px) 24px clamp(46px,6.2vw,82px)}
+/* ---------- hero (photo carousel) ---------- */
+.hero{position:relative;overflow:hidden;background:var(--oat);color:var(--ot-ink);min-height:clamp(540px,68vh,700px);display:flex;align-items:center}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
+.slide.is-active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
+.slide.is-active img{animation:heroZoom 9s ease-out forwards}
+.slide img.p1{object-position:center 62%}
+.slide img.p2{object-position:center 46%}
+.slide img.p3{object-position:center 52%}
+.slide img.p4{object-position:center 50%}
+.slide img.p5{object-position:center 50%}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero-veil{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(239,234,221,1) 0%, rgba(239,234,221,.99) 20%, rgba(239,234,221,.95) 34%,
+      rgba(239,234,221,.86) 44%, rgba(239,234,221,.62) 55%, rgba(239,234,221,.24) 68%, rgba(239,234,221,0) 80%),
+    linear-gradient(180deg, rgba(239,234,221,.5) 0%, rgba(239,234,221,0) 16%);
+}
+.hero-in{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(56px,7vw,92px) 24px}
 .hero-eyebrow{font-size:clamp(11px,1.05vw,12.5px);font-weight:500;line-height:2.1;letter-spacing:.34em;color:var(--ot-kicker)}
 .hero h1{
   margin:clamp(16px,2.4vw,26px) 0 0;
   font-family:"Hahmlet","Noto Serif KR","Nanum Myeongjo",serif;
-  font-size:clamp(32px,5vw,57px);font-weight:600;line-height:1.35;letter-spacing:-.038em;
-  color:var(--ot-ink);max-width:1000px;
+  font-size:clamp(32px,4.6vw,56px);font-weight:600;line-height:1.35;letter-spacing:-.038em;
+  color:var(--ot-ink);max-width:640px;
 }
-.hero-lead{margin:clamp(20px,2.8vw,30px) 0 0;font-size:clamp(13.5px,1.45vw,15.5px);line-height:2.05;color:var(--ot-muted);letter-spacing:-.005em}
+.hero-lead{margin:clamp(20px,2.8vw,30px) 0 0;font-size:clamp(13.5px,1.45vw,15.5px);line-height:2.05;color:var(--ot-muted);letter-spacing:-.005em;max-width:520px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(26px,3.4vw,40px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 24px;border-radius:2px;
+  font-size:15px;font-weight:600;letter-spacing:-.01em;
+  border:1px solid transparent;transition:transform .15s ease, background .2s ease, color .2s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:17px;height:17px;flex:none}
 .btn-olive{background:var(--olive);color:#f7f3e7;border-radius:3px;padding:0 clamp(26px,3vw,32px);min-height:53px;font-size:14.5px;font-weight:600;letter-spacing:.03em}
 .btn-olive:hover{background:var(--olive-deep);color:#fff}
-@media (max-width:640px){
-  .hero-in{padding:48px 20px 40px}
-  .hero h1{line-height:1.4;letter-spacing:-.03em}
+.hero-dots{display:flex;align-items:center;gap:10px;margin-top:clamp(26px,3.4vw,38px)}
+.dot{width:8px;height:8px;padding:0;border-radius:50%;background:rgba(38,42,32,.24);transition:background .25s ease,transform .25s ease}
+.dot:hover{background:rgba(38,42,32,.45)}
+.dot.is-active{background:var(--olive);transform:scale(1.2)}
+.dot:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.hero-cap{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(14px,2vw,24px);z-index:2;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.94);text-shadow:0 1px 16px rgba(0,0,0,.6);transition:opacity .35s ease}
+@media (max-width:900px){
+  .hero{min-height:clamp(540px,78svh,660px)}
+  .hero h1{max-width:560px}
+  .hero-veil{
+    background:
+      linear-gradient(90deg, rgba(239,234,221,1) 0%, rgba(239,234,221,.99) 18%, rgba(239,234,221,.94) 32%,
+        rgba(239,234,221,.84) 42%, rgba(239,234,221,.6) 54%, rgba(239,234,221,.26) 68%, rgba(239,234,221,0) 80%),
+      linear-gradient(180deg, rgba(239,234,221,.5) 0%, rgba(239,234,221,0) 16%);
+  }
+}
+@media (max-width:700px){
+  .hero{align-items:flex-start;min-height:clamp(580px,86svh,720px)}
+  .hero-in{padding:44px 20px 0}
+  .hero h1{font-size:clamp(27px,7vw,34px);line-height:1.42;letter-spacing:-.03em;max-width:none}
+  .hero-lead{font-size:13.5px;line-height:1.95;max-width:none}
+  .hero-eyebrow{font-size:10.5px;letter-spacing:.28em}
+  .hero-veil{
+    background:
+      linear-gradient(180deg, rgba(239,234,221,1) 0%, rgba(239,234,221,.99) 38%, rgba(239,234,221,.94) 52%,
+        rgba(239,234,221,.72) 68%, rgba(239,234,221,.3) 86%, rgba(239,234,221,.08) 100%),
+      linear-gradient(90deg, rgba(239,234,221,.9) 0%, rgba(239,234,221,0) 70%);
+  }
   .btn-olive{width:100%}
+  .hero-cap{right:auto;left:20px;bottom:16px;font-size:10px}
+}
+@media (prefers-color-scheme: dark){
+  .hero-veil{
+    background:
+      linear-gradient(90deg, rgba(21,29,21,1) 0%, rgba(21,29,21,.99) 20%, rgba(21,29,21,.95) 34%,
+        rgba(21,29,21,.86) 44%, rgba(21,29,21,.62) 55%, rgba(21,29,21,.24) 68%, rgba(21,29,21,0) 80%),
+      linear-gradient(180deg, rgba(21,29,21,.5) 0%, rgba(21,29,21,0) 16%);
+  }
+  .dot{background:rgba(238,231,215,.25)}
+  .dot:hover{background:rgba(238,231,215,.45)}
+  .dot.is-active{background:#c3d1ad}
+}
+@media (prefers-color-scheme: dark) and (max-width:700px){
+  .hero-veil{
+    background:
+      linear-gradient(180deg, rgba(21,29,21,1) 0%, rgba(21,29,21,.99) 38%, rgba(21,29,21,.94) 52%,
+        rgba(21,29,21,.72) 68%, rgba(21,29,21,.3) 86%, rgba(21,29,21,.08) 100%),
+      linear-gradient(90deg, rgba(21,29,21,.9) 0%, rgba(21,29,21,0) 70%);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .slide.is-active img{animation:none}
+  .slide{transition:opacity .2s linear}
 }
 
 /* ---------- facts strip ---------- */
@@ -480,7 +555,15 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-label="농원 사진">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="slide is-active"><img class="p1" src="assets/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high"></div>
+      <div class="slide"><img class="p2" src="assets/fruit-branch.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p3" src="assets/sapling-hand.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p4" src="assets/field-rows.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+      <div class="slide"><img class="p5" src="assets/graft.jpg" alt="" width="900" height="1200" loading="lazy"></div>
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-in">
       <p class="hero-eyebrow">사과 묘목 전문 농원<br>직접 생산 · 전국 배송</p>
       <h1>과원의 시작은<br>묘목입니다.<br>정직한 묘목이 좋은<br>과원을 만듭니다.</h1>
@@ -488,7 +571,15 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
       <div class="hero-cta">
         <a class="btn btn-olive" href="#varieties">판매 품종 보기</a>
       </div>
+      <div class="hero-dots" role="group" aria-label="농원 사진 선택">
+        <button class="dot is-active" type="button" aria-label="1번 사진"></button>
+        <button class="dot" type="button" aria-label="2번 사진"></button>
+        <button class="dot" type="button" aria-label="3번 사진"></button>
+        <button class="dot" type="button" aria-label="4번 사진"></button>
+        <button class="dot" type="button" aria-label="5번 사진"></button>
+      </div>
     </div>
+    <p class="hero-cap" aria-hidden="true">경산 우리농원 묘목밭 · 2026. 11.</p>
   </section>
 
   <!-- FACTS -->
@@ -597,11 +688,8 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
   <!-- FIELD -->
   <section class="field" aria-label="농원 전경">
     <figure>
-      <picture>
-        <source media="(max-width:700px)" srcset="assets/hero-portrait.jpg">
-        <img src="assets/hero.jpg" alt="경산 우리농원 묘목밭 전경 — 이랑을 따라 심긴 사과 묘목과 뒤편 산" width="1600" height="1200" loading="lazy">
-      </picture>
-      <figcaption>경산 우리농원 묘목밭 · 2026. 11.</figcaption>
+      <img src="assets/field-young.jpg" alt="이랑을 따라 심긴 어린 사과 묘목밭과 뒤편 산 — 경산 우리농원" width="900" height="675" loading="lazy">
+      <figcaption>이랑을 따라 심은 자근묘 · 2026. 10.</figcaption>
     </figure>
   </section>
 
@@ -964,6 +1052,43 @@ chips.forEach(chip => chip.addEventListener('click', () => {
   render(chip.dataset.filter);
 }));
 render('all');
+
+/* 히어로 사진 슬라이드 */
+(function(){
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const slides = Array.from(hero.querySelectorAll('.slide'));
+  const dots = Array.from(hero.querySelectorAll('.dot'));
+  const cap = hero.querySelector('.hero-cap');
+  const CAPS = ['경산 우리농원 묘목밭 · 2026. 11.','익어가는 사과 · 2026. 9.','뿌리와 접목부를 확인 · 2026. 10.','지주를 세운 과원 · 2026. 11.','겨울 접목 작업 · 2024. 1.'];
+  if (slides.length < 2 || !dots.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let i = 0, timer = null;
+  const show = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('is-active', k === i));
+    dots.forEach((d,k)=>{ d.classList.toggle('is-active', k === i); d.setAttribute('aria-pressed', String(k === i)); });
+    if (cap) cap.textContent = CAPS[i] || '';
+  };
+  const stop = () => { if (timer){ clearInterval(timer); timer = null; } };
+  const start = () => { if (reduce.matches) return; stop(); timer = setInterval(() => show(i + 1), 4800); };
+  dots.forEach((d,k)=>d.addEventListener('click', () => { show(k); start(); }));
+  hero.addEventListener('pointerenter', stop);
+  hero.addEventListener('pointerleave', start);
+  hero.addEventListener('focusin', stop);
+  hero.addEventListener('focusout', start);
+  let x0 = null, y0 = null;
+  hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  hero.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(i + (dx < 0 ? 1 : -1)); start(); }
+    x0 = null;
+  }, {passive:true});
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+  show(0);
+  start();
+})();
 
 const dock = document.querySelector('.dock');
 const toggleDock = () => dock.classList.toggle('show', window.scrollY > 380);
