@@ -1077,7 +1077,7 @@ render('all');
   };
   const stop = () => { if (timer){ clearInterval(timer); timer = null; } };
   const start = () => { if (reduce.matches) return; stop(); timer = setInterval(() => show(i + 1), 4800); };
-  dots.forEach((d,k)=>d.addEventListener('click', () => { show(k); start(); }));
+  dots.forEach((d,k)=>d.addEventListener('click', () => { show(k); if (!hero.matches(':hover')) start(); }));
   hero.addEventListener('pointerenter', stop);
   hero.addEventListener('pointerleave', start);
   hero.addEventListener('focusin', stop);
