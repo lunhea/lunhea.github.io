@@ -423,18 +423,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rs-head{max-width:820px}
 .rs-head h2{margin:13px 0 0;font-size:clamp(26px,3.5vw,39px);line-height:1.34;letter-spacing:-.04em}
 .rs-lead{margin:clamp(14px,1.9vw,20px) 0 0;font-size:clamp(13.5px,1.35vw,15px);line-height:1.95;color:var(--muted);max-width:740px}
-/* M9·M26 카드: 카드 자식 11개(rs-top · 사진 · 항목 8줄 · rs-note)가 부모 트랙을 subgrid로 공유해 좌우 줄 높이가 정확히 맞는다 */
-.rs-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(11,auto);column-gap:clamp(14px,1.8vw,22px)}
-.rs-card{grid-row:span 11;display:grid;grid-template-rows:subgrid;background:var(--sand);border:1px solid var(--sand-line);border-radius:4px;padding:clamp(24px,2.6vw,34px) clamp(22px,2.4vw,32px) clamp(26px,2.8vw,38px)}
+/* M9·M26 카드: 카드 자식 10개(rs-top · 항목 8줄 · rs-note)가 부모 트랙을 subgrid로 공유해 좌우 줄 높이가 정확히 맞는다 */
+.rs-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);column-gap:clamp(14px,1.8vw,22px)}
+.rs-card{grid-row:span 10;display:grid;grid-template-rows:subgrid;background:var(--sand);border:1px solid var(--sand-line);border-radius:4px;padding:clamp(24px,2.6vw,34px) clamp(22px,2.4vw,32px) clamp(26px,2.8vw,38px)}
 @supports not (grid-template-rows:subgrid){ .rs-card{display:block} }
 .rs-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.02em;color:#f7f3e7;background:var(--olive);border-radius:100px;padding:6px 14px 5px}
 .rs-badge.brown{background:var(--brown)}
 .rs-name{margin:clamp(16px,2vw,22px) 0 0;font-family:"Hahmlet","Noto Serif KR",serif;font-size:clamp(32px,3.8vw,42px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ot-ink)}
 .rs-desc{margin:clamp(14px,1.8vw,18px) 0 0;font-size:clamp(14px,1.3vw,15px);line-height:1.85;color:var(--ot-muted)}
-.rs-media{margin:clamp(18px,2.4vw,26px) 0 0;border-radius:3px;overflow:hidden;background:#ded6c1}
-.rs-media img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .rs-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:clamp(11px,1.25vw,14px) 2px;border-bottom:1px solid var(--sand-line)}
-.rs-media + .rs-row{margin-top:clamp(10px,1.2vw,14px);border-top:1px solid var(--sand-line)}
+.rs-top + .rs-row{margin-top:clamp(18px,2.2vw,24px);border-top:1px solid var(--sand-line)}
 .rs-k{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:clamp(13px,1.1vw,14.5px);font-weight:600;line-height:1.55;color:var(--ot-muted);letter-spacing:-.01em}
 .rs-k .ck{flex:none;width:14px;height:14px;color:#8d8874}
 .rs-v{font-size:clamp(14.5px,1.2vw,16px);font-weight:600;line-height:1.55;color:var(--ot-ink);text-align:right;letter-spacing:-.02em}
@@ -803,9 +801,6 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
             <h3 class="rs-name">M9</h3>
             <p class="rs-desc">생산성과 조기 결실이 뛰어난<br>대표 왜성대목입니다.</p>
           </div>
-          <figure class="rs-media">
-            <img src="assets/rootstock-m9.jpg" alt="지주를 세우고 이랑을 따라 심은 사과 과원 — 왜성대목 M9 밀식 재배" width="1280" height="800" loading="lazy">
-          </figure>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>나무 크기</span><span class="rs-v">25~35% (작음)</span></div>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>결실 시기</span><span class="rs-v">매우 빠름</span></div>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>생산성</span><span class="rs-v">매우 높음</span></div>
@@ -823,9 +818,6 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
             <h3 class="rs-name">M26</h3>
             <p class="rs-desc">관리 편의성과 안정성이 뛰어나<br>폭넓게 사랑받는 대목입니다.</p>
           </div>
-          <figure class="rs-media">
-            <img src="assets/rootstock-m26.jpg" alt="이랑을 따라 심긴 사과 과원 — 반왜성대목 M26" width="1280" height="800" loading="lazy">
-          </figure>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>나무 크기</span><span class="rs-v">40~45% (중간)</span></div>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>결실 시기</span><span class="rs-v">빠름</span></div>
           <div class="rs-row"><span class="rs-k"><svg class="ck" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 7.3l3 3 5.8-6"/></svg>생산성</span><span class="rs-v">높음</span></div>
