@@ -320,8 +320,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vcard{
   background:var(--card);color:var(--ink);border-radius:var(--radius);
   padding:0;display:flex;flex-direction:column;gap:0;overflow:hidden;
-  border:1px solid transparent;
+  border:1px solid transparent;cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
+.vcard:hover,.vcard:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.26)}
+@media (prefers-reduced-motion:reduce){ .vcard{transition:none} .vcard:hover{transform:none} }
 [data-theme="dark"] .vcard{background:var(--card)}
 .vmedia{margin:0;aspect-ratio:4/3;background:#e5ddc9;overflow:hidden;position:relative}
 .vmedia img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
@@ -343,6 +346,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vnotes{font-size:13.5px;color:var(--muted);line-height:1.7;display:grid;gap:5px}
 .vnotes li{position:relative;padding-left:11px}
 .vnotes li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--c,var(--gold))}
+.vmore{margin-top:2px;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.01em;color:var(--badge-ink)}
+.vmore .vmore-ar{font-size:14px;line-height:1;transition:transform .2s ease}
+.vcard:hover .vmore .vmore-ar,.vcard:focus-visible .vmore .vmore-ar{transform:translateX(4px)}
 .vfoot{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;border-top:1px solid rgba(246,241,228,.14);padding-top:20px}
 .vfoot p{font-size:12px;color:rgba(246,241,228,.5);max-width:620px;line-height:1.7}
 .vfoot a{font-size:13.5px;color:#f4e9cf;border-bottom:1px solid rgba(244,233,207,.35);padding-bottom:2px}
@@ -351,6 +357,65 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .vgrid{grid-template-columns:1fr;gap:10px}
   .vbody{padding:18px 20px}
   .vnotes{font-size:13px}
+}
+
+/* ---------- variety detail modal ---------- */
+.vmodal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .22s ease, visibility .22s ease}
+.vmodal.open{opacity:1;visibility:visible}
+.vmodal-bd{position:absolute;inset:0;background:rgba(8,16,10,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.vmodal-pane{position:relative;display:flex;flex-direction:column;width:min(860px,100%);max-height:min(92vh,920px);max-height:min(92dvh,920px);background:var(--paper);color:var(--ink);border-radius:8px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.48);transform:translateY(14px) scale(.985);transition:transform .24s cubic-bezier(.2,.7,.2,1);outline:none}
+.vmodal.open .vmodal-pane{transform:none}
+.vm-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 24px;border-bottom:1px solid var(--line);background:var(--paper)}
+.vm-bar > span{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.vm-x{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);background:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.vm-x:hover{background:var(--leaf);color:var(--on-dark);border-color:var(--leaf)}
+.vm-x svg{width:15px;height:15px}
+.vm-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.vm-hero{display:grid;grid-template-columns:1fr minmax(0,42%);background:var(--leaf-deep);color:var(--on-dark)}
+.vm-hero-txt{padding:clamp(24px,3.4vw,38px) clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px}
+.vm-badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:#f3ecdc;background:rgba(246,241,228,.1);border:1px solid rgba(246,241,228,.24);border-radius:100px;padding:5px 13px 4px}
+.vm-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--gold))}
+.vm-hero h3{font-family:"Hahmlet","Nanum Myeongjo",serif;font-size:clamp(32px,4.6vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:#f6f1e4;margin:0}
+.vm-catch{font-size:14px;letter-spacing:.01em;color:rgba(246,241,228,.74)}
+.vm-photo{margin:0;min-height:0;background:#0b160e}
+.vm-photo img{width:100%;height:100%;min-height:100%;object-fit:cover;display:block}
+.vm-main{padding:clamp(20px,3vw,30px) clamp(20px,3vw,34px) clamp(24px,3vw,32px)}
+.vm-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.vm-specs > div{background:var(--card);padding:11px 15px 12px}
+.vm-specs dt{font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.vm-specs dd{margin:3px 0 0;font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+.vm-sec{margin-top:clamp(22px,3vw,30px)}
+.vm-kicker{font-size:10.5px;letter-spacing:.22em;color:var(--gold);margin-bottom:6px}
+.vm-sec h4{margin:0 0 12px;font-family:"Hahmlet","Nanum Myeongjo",serif;font-size:clamp(17px,2vw,20px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.vm-traits{display:grid;gap:9px;font-size:14px;line-height:1.8;color:var(--ink)}
+.vm-traits li{position:relative;padding-left:15px}
+.vm-traits li::before{content:"";position:absolute;left:1px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--c,var(--gold))}
+.vm-advice{padding:clamp(16px,2vw,20px) clamp(16px,2.2vw,22px);background:var(--cream);border-left:3px solid var(--c,var(--leaf-mid));border-radius:0 4px 4px 0}
+.vm-advice h4{margin-bottom:8px}
+.vm-advice p{font-size:14px;line-height:1.85;color:var(--ink)}
+.vm-foot{margin-top:clamp(22px,3vw,30px);padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.vm-nav{display:flex;gap:8px;min-width:0}
+.vm-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid var(--line-strong);border-radius:3px;font-size:12.5px;color:var(--muted);line-height:1.3;transition:border-color .15s ease,color .15s ease;max-width:100%}
+.vm-nav button b{font-weight:600;color:var(--ink);font-size:13px}
+.vm-nav button:hover{border-color:var(--leaf);color:var(--ink)}
+.vm-call{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;background:var(--leaf);color:#f6f1e4;border-radius:3px;font-size:14.5px;font-weight:600;letter-spacing:.01em;transition:background .15s ease}
+.vm-call:hover{background:var(--leaf-deep)}
+@media (max-width:620px){
+  .vmodal{padding:0;align-items:flex-end}
+  .vmodal-pane{width:100%;max-height:92dvh;border-radius:14px 14px 0 0;transform:translateY(22px)}
+  .vm-bar{padding:8px 10px 8px 18px}
+  .vm-hero{grid-template-columns:1fr}
+  .vm-photo{order:-1;aspect-ratio:16/10}
+  .vm-hero-txt{padding:16px 20px 18px;gap:7px}
+  .vm-hero h3{font-size:30px}
+  .vm-specs{grid-template-columns:1fr 1fr}
+  .vm-foot{flex-direction:column;align-items:stretch}
+  .vm-nav button{flex:1}
+  .vm-call{width:100%}
+  .vm-body{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (prefers-reduced-motion:reduce){
+  .vmodal,.vmodal-pane{transition:none}
 }
 
 /* ---------- rootstock ---------- */
@@ -961,6 +1026,20 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
   </a>
 </nav>
 
+<!-- 품종 상세 모달 -->
+<div class="vmodal" id="vmodal" aria-hidden="true">
+  <div class="vmodal-bd" data-vclose></div>
+  <div class="vmodal-pane" role="dialog" aria-modal="true" aria-labelledby="vmName" tabindex="-1">
+    <div class="vm-bar">
+      <span>사과 품종 상세</span>
+      <button type="button" class="vm-x" aria-label="상세 창 닫기" data-vclose>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="vm-body" id="vmBody"></div>
+  </div>
+</div>
+
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -979,33 +1058,103 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
 document.documentElement.classList.add('js');
 
 const VARIETIES = [
-  {name:'골든볼', tag:'8월에 익는 노란 사과', months:[8], harvest:'8월 상·중순', weight:'약 275g', brix:'14.8', acid:'0.51', keep:'중', color:'#dfb63c', img:'assets/variety-goldenball.jpg',
-   notes:['노란색 과피의 여름사과','새콤달콤하고 아삭한 식감']},
-  {name:'홍로', tag:'추석 대표 사과', months:[8,9], harvest:'8월 하순 ~ 9월 상순', weight:'약 300g', brix:'14~15', acid:'0.25~0.31', keep:'중', color:'#b63a30', img:'assets/variety-hongro.jpg',
-   notes:['추석 대표 사과 품종','단맛이 강하고 착색이 우수']},
-  {name:'아리수', tag:'단단하고 깔끔한 맛', months:[9], harvest:'9월 상순', weight:'약 285g', brix:'14~15', acid:'0.33', keep:'중', color:'#bf382c', img:'assets/variety-arisu.jpg',
-   notes:['착색이 우수하고 단단한 과육','깔끔한 맛으로 인기 많은 품종']},
-  {name:'이지플', tag:'고당도 신품종', months:[9], harvest:'9월 상·중순', weight:'약 338g', brix:'16.7', acid:'0.41', keep:'중', color:'#c2342c', img:'assets/variety-ijipl.jpg',
-   notes:['고당도 신품종','맛이 진하고 착색이 우수']},
-  {name:'시나노골드', tag:'황금빛, 높은 당도', months:[9], harvest:'9월 하순', weight:'300~400g', brix:'14~16', acid:'0.35', keep:'상', color:'#dcc257', img:'assets/variety-shinanogold.jpg',
-   notes:['황금빛 과피, 높은 당도','아삭하고 단맛·산미의 조화가 우수']},
-  {name:'감홍', tag:'진한 맛과 향', months:[10], harvest:'10월 상·중순', weight:'350~400g', brix:'15~17', acid:'0.40', keep:'중', color:'#8f2d26', img:'assets/variety-gamhong.jpg',
-   notes:['대과형, 고당도 품종','진한 맛과 향이 매력적']},
-  {name:'만홍', tag:'단단한 과육, 풍부한 과즙', months:[10], harvest:'10월 중·하순', weight:'약 380g', brix:'14.4', acid:'0.44', keep:'상', color:'#a32b24', img:'assets/variety-manhong.jpg',
-   notes:['착색이 우수하고 과육이 단단하며 과즙이 풍부','꽃눈 형성이 좋고 갈변이 심하지 않음']},
-  {name:'후브락스', tag:'후지계 착색 품종', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'15~17', acid:'0.34', keep:'상', color:'#8a232a', img:'assets/variety-hubrax.jpg',
-   notes:['대과형, 착색과 상품성 우수','식감이 좋고 저장성이 뛰어남']},
-  {name:'미야비', tag:'아삭한 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~17', acid:'0.40', keep:'상', color:'#9b2b25', img:'assets/variety-miyabi.jpg',
-   notes:['후지계 품종, 착색이 우수','아삭한 식감과 높은 당도']},
-  {name:'미얀마', tag:'대과형 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~16', acid:'0.34', keep:'상', color:'#7c1f1b', img:'assets/variety-myanmar.jpg',
-   notes:['후지계 품종, 대과형','맛이 좋고 저장성이 우수']}
+  {name:'골든볼', sort:'조생종', tag:'8월에 익는 노란 사과', months:[8], harvest:'8월 상·중순', weight:'약 275g', brix:'14.8', acid:'0.51', keep:'중', shape:'편원추형 · 황색', color:'#dfb63c', img:'assets/variety-goldenball.jpg',
+   notes:['노란색 과피의 여름사과','새콤달콤하고 아삭한 식감'],
+   traits:['잎따기·반사필름 같은 착색 관리 부담이 적어 노동력을 아낄 수 있는 노란 사과입니다.',
+     '열매꼭지(과경)가 짧아 열매가 커질수록 낙과 위험이 커지므로, 꼭지가 긴 측과 위주로 솎아 적정 크기로 키웁니다.',
+     '곁가지 발생이 적어 묘목기부터 가지를 충분히 확보해야 하고, 곧게 뻗는 신초는 적기에 유인해 줍니다.',
+     '한 나무에서도 성숙도와 노란색이 고르지 않아 3~4회에 나눠 수확합니다.',
+     '해발 고도가 높을수록 개화·수확이 늦어져 저지대와 수확 시기가 최대 8일까지 차이 납니다. 중·고지대에서 노란색 발현이 뚜렷합니다.',
+     '노란색이 잘 들게 하려면 빛이 고루 들도록 관리하고 질소를 지나치게 주지 않습니다.'],
+   point:'8월 상·중순에 익는 여름 사과로, 붉은 사과가 색을 들이는 기다림 없이 먼저 출하할 수 있습니다. 당도 14.8°Bx·산도 0.51%의 새콤달콤한 맛과 적은 착색 노동이 강점입니다. 추석 전 여름 시장과 직거래 판로에 어울립니다.'},
+  {name:'홍로', sort:'중생종', tag:'추석 대표 사과', months:[8,9], harvest:'8월 하순 ~ 9월 상순', weight:'약 300g', brix:'14~15', acid:'0.25~0.31', keep:'중', shape:'장원형 · 농홍색(줄무늬 거의 없음)', color:'#b63a30', img:'assets/variety-hongro.jpg',
+   notes:['추석 대표 사과 품종','단맛이 강하고 착색이 우수'],
+   traits:['추석 대표 품종으로 8월 하순부터 수확할 수 있습니다. 다만 추석이 이른 해에는 착색할 날이 촉박할 수 있습니다.',
+     '기온이 높은 저지대에서도 착색이 비교적 양호하지만, 그늘진 과실은 색이 잘 들지 않아 수확 전 잎따기·과실 돌리기가 효과적입니다.',
+     '결실량이 많으면 수세가 급격히 약해지고 해거리가 생기므로, 조기 적화·적과로 적정 착과량을 지킵니다.',
+     '300g을 넘는 큰 과실은 밀증상이 생기기 쉬워 적정 크기로 키우고, 중심과보다 과경이 긴 측과를 남겨 적과합니다.',
+     '점무늬낙엽병·탄저병에 약해 낙화 10일경부터 장마 전까지 약제 살포에 특히 유의합니다.',
+     '유목기에는 수세가 강하지만 결실 후 급격히 떨어집니다. 세력이 강한 대목을 쓰고 대목을 10cm 내외로 덜 노출시키며, 봄철 줄기괴사 방지를 위해 건조하지 않게 관수합니다.'],
+   point:'추석 수요에 가장 가깝게 대응하는 품종으로, 단맛이 앞서고(산도 0.25~0.31%) 착색이 고운 것이 강점입니다. 저장성이 길지 않아 수확 전에 판로를 정해 두는 편이 좋습니다.'},
+  {name:'아리수', sort:'중생종', tag:'단단하고 깔끔한 맛', months:[9], harvest:'9월 상순', weight:'약 285g', brix:'14~15', acid:'0.33', keep:'중', shape:'원형 · 홍색', color:'#bf382c', img:'assets/variety-arisu.jpg',
+   notes:['착색이 우수하고 단단한 과육','깔끔한 맛으로 인기 많은 품종'],
+   traits:['성숙기 기온이 높은 지역에서도 착색이 양호하고 과형이 반듯하며, 과육이 단단해 식감이 좋습니다.',
+     '탄저병에 비교적 강하고 수확 전 낙과·열과 등 생리장해가 적은 편입니다.',
+     '수세가 약한 편이라 M9 자근대목을 쓰고 대목을 10cm 내외로 얕게 노출해 수세를 유지합니다. M26 이중접목은 개체 간 수세 차이가 큰 편입니다.',
+     '칼슘 결핍에 따른 껍질 반점이 잘 생깁니다. 6월부터 수확기까지 질소를 줄이고, 수확 45일·30일 전 두 차례 칼슘 0.5%와 붕산 0.1%를 섞어 엽면살포하면 도움이 됩니다.',
+     '개화기·유과기 저온 피해로 동녹이 생기지 않게 주의하고, 유과기 약제는 부드럽게 살포해 과면이 거칠어지지 않게 합니다.',
+     '꽃가루 친화성이 높아 \'후지\'·\'홍로\'와 함께 심으면 수분수로 좋습니다.'],
+   point:'9월 상순에 익는 추석 사과로 색·모양·식감이 고르고 맛이 깔끔합니다. \'후지\'·\'홍로\'와 꽃가루 궁합이 좋아 기존 과원의 수분수 자리에도 활용할 수 있습니다. 수세와 칼슘 관리만 챙기면 반점 없는 상품과를 기대할 수 있습니다.'},
+  {name:'이지플', sort:'중생종', tag:'고당도 신품종', months:[9], harvest:'9월 상·중순', weight:'약 338g', brix:'16.7', acid:'0.41', keep:'중', shape:'원추형 · 홍색', color:'#c2342c', img:'assets/variety-ijipl.jpg',
+   notes:['고당도 신품종','맛이 진하고 착색이 우수'],
+   traits:['\'홍로\'와 고당도 \'감홍\'을 교배해 2019년 농촌진흥청이 육성한 품종으로, 9월 상·중순에 익어 추석 출하에 알맞습니다.',
+     '평균 338g의 대과형에 당도 16.7°Bx·산도 0.41%로 단맛과 산미가 조화롭고 껍질 색이 균일합니다.',
+     '단과지형 풍산성으로 꽃눈이 잘 맺지만, 과다 착과되면 나무 세력이 급격히 약해질 수 있어 적과로 착과량을 조절합니다.',
+     '잎이 넓고 수가 많아 곁가지가 무성해지면 통풍·수광이 나빠지므로 솎음 전정과 유인으로 수관 내부를 비워 줍니다.',
+     '자가적과성이 있어 적과 노동을 줄일 수 있고, 자가불화합 인자형이 후지·홍로·아리수와 맞아 꽃가루 친화성이 좋습니다.',
+     '과점이 다소 커 과면이 거친 편이고 상온 저장성은 20일 정도이므로, 수확 후에는 익는 시기에 맞춰 출하합니다.'],
+   point:'9월 상·중순 수확으로 추석 직전과 명절 시장에 보내기 좋은 대과·고당도 품종입니다. 도입 초기 단계인 신품종이니 지역 재배 농가와 판로를 함께 확인해 보시길 권합니다. 338g의 큰 알을 살리려면 적과와 지주·결속 관리가 관건입니다.'},
+  {name:'시나노골드', sort:'중생종', tag:'황금빛, 높은 당도', months:[9], harvest:'9월 하순', weight:'300~400g', brix:'14~16', acid:'0.35', keep:'상', shape:'원형~장원형 · 황색', color:'#dcc257', img:'assets/variety-shinanogold.jpg',
+   notes:['황금빛 과피, 높은 당도','아삭하고 단맛·산미의 조화가 우수'],
+   traits:['일본 나가노현 과수시험장이 \'골든데리셔스\'와 \'천추\'를 교배해 육성한 황색 품종(1999년 등록)입니다.',
+     '노란 껍질이라 잎따기·반사필름 같은 착색 관리가 대부분 필요 없어 일손을 크게 줄일 수 있습니다.',
+     '다만 빛이 부족하면 녹황색으로 남거나 얼룩이 질 수 있으므로, 수관 내부까지 햇빛이 들게 수광 관리는 꼭 챙깁니다.',
+     '조기 수확하면 산미가 강하고 식미가 떨어지므로, 과피색과 전분 반응·과육 상태를 보고 적기에 수확합니다.',
+     '수확기 고온이 이어지면 과육이 팽창하며 열과가 생길 수 있어 수분 관리에 신경 씁니다.',
+     '고랭지에서는 맛이 떨어지고 과실 크기가 고르지 않아 해발이 낮고 따뜻한 지역이 적합합니다. 꽃가루 친화성은 후지·쓰가루·왕림과 높습니다.'],
+   point:'9월 하순에 익어 10월 이후 품종으로 넘어가는 자리를 잇는 황색 사과입니다. 착색 노동이 적고 상온 3주·냉장 3개월 정도 품질이 유지돼, 겨울까지 나눠 출하하기 좋습니다. \'황금사과\'라는 색다른 차별화로 직거래·선물 시장에 어울립니다.'},
+  {name:'감홍', sort:'중생종', tag:'진한 맛과 향', months:[10], harvest:'10월 상·중순', weight:'350~400g', brix:'15~17', acid:'0.40', keep:'중', shape:'장원형 · 선홍색 줄무늬', color:'#8f2d26', img:'assets/variety-gamhong.jpg',
+   notes:['대과형, 고당도 품종','진한 맛과 향이 매력적'],
+   traits:['10월 상·중순에 익는 대과종(350~400g)으로, 특유의 향과 진한 단맛(15~17°Bx)이 강점입니다.',
+     '고두병이 잘 생기는 품종입니다. 질소 시비량·시기를 줄이고 석회를 충분히 주며, 수확 전 칼슘제 엽면살포(적과 후 봉지 전 2회, 봉지 벗긴 후 1~2회)를 권합니다.',
+     '과실을 너무 크게 키우지 말고 300~350g을 목표로 합니다. 무대재배는 동녹이 심해 봉지재배가 필요하며, 낙화 후 30일까지는 약제 종류·살포 방법에 주의합니다.',
+     '단과지형으로 꽃눈이 잘 맺어 과다 착과되기 쉬우므로 개화기 전 적화와 조기 적과로 수세를 지킵니다.',
+     '측지 발생이 어렵고 수세가 떨어지면 빈가지가 생기기 쉬워 수세 유지에 신경 씁니다.',
+     '수확 전 낙과·열과는 거의 없고, 꽃가루가 많아 다른 품종의 수분수로도 적합합니다.'],
+   point:'진한 맛과 향, 큰 알로 프리미엄·선물 시장에 강한 품종입니다. 고두병과 동녹 등 관리가 까다로운 만큼 칼슘·질소 관리와 봉지재배를 미리 계획해 두면 품질을 안정적으로 지킬 수 있습니다.'},
+  {name:'만홍', sort:'만생종', tag:'단단한 과육, 풍부한 과즙', months:[10], harvest:'10월 중·하순', weight:'약 380g', brix:'14.4', acid:'0.44', keep:'상', shape:'원형 · 농홍색', color:'#a32b24', img:'assets/variety-manhong.jpg',
+   notes:['착색이 우수하고 과육이 단단하며 과즙이 풍부','꽃눈 형성이 좋고 갈변이 심하지 않음'],
+   traits:['\'홍소\'와 \'감홍\'을 교배한 국산 만생종(2025년 품종보호 등록)으로, 햇빛이 덜 닿는 면까지 붉게 들어 잎따기·과실 돌리기 같은 착색 관리 부담이 적습니다.',
+     '평균 380g의 대과종이라 적정 착과량을 지켜야 크고 균일한 과실을 받을 수 있습니다.',
+     '과피 착색이 내부 성숙보다 빠른 편입니다. 색만 보고 일찍 수확하지 말고 전분 반응 등을 함께 봐 적기를 판단합니다.',
+     '숙기를 넘겨 늦게 수확하면 껍질에 기름 성분이 배어 끈적해지고 상온 저장에 불리하므로 적기 수확이 중요합니다.',
+     '나무 세력은 중간~강하고 반개장성·단과지형으로 꽃눈 형성이 잘되며 나무 모양을 잡기 쉽습니다.',
+     '탄저병·갈색무늬병 등이 일부 발생할 수 있어 적기 방제가 필요하고, 질소를 과하게 주면 착색을 방해합니다.'],
+   point:'국산 만생종으로 380g의 큰 알, 고른 착색, 단단하고 과즙 많은 과육이 강점입니다. 과육 갈변이 적어 생과 외에 조각과일로도 쓰기 좋습니다. 상온 약 20일·저온 약 120일 품질이 유지돼 겨울 출하 계획을 세우는 과원에 어울립니다.'},
+  {name:'후브락스', sort:'만생종', tag:'후지계 착색 품종', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'15~17', acid:'0.34', keep:'상', shape:'후지계 원형 · 붉은 줄무늬', color:'#8a232a', img:'assets/variety-hubrax.jpg',
+   notes:['대과형, 착색과 상품성 우수','식감이 좋고 저장성이 뛰어남'],
+   traits:['후지계 착색 변이 품종으로, 다른 착색계 후지보다 착색이 빠르고 진하며 꼬리 부분까지 줄무늬가 듭니다.',
+     '반사필름을 깔지 않아도 색이 잘 드는 편이지만, 수관 내부의 빛과 수세·착과량에 따라 색이 달라지므로 정지·전정으로 채광을 확보합니다.',
+     '과육은 부드럽게 아삭하고 과향이 좋으며, 저장성이 좋아 겨울까지 나눠 출하할 수 있습니다.',
+     '대과형이므로 지주와 결속을 튼튼히 하고, 과숙되면 밀증상·내부갈변에 주의해 적기에 수확합니다.',
+     '후지계 품종끼리는 꽃가루 친화성이 맞지 않아 수분수로 쓸 수 없으므로, 개화기가 맞는 다른 계통의 수분수 품종을 함께 심습니다.',
+     '색이 먼저 들더라도 당도·경도·산도 등 과육 숙기를 함께 확인해 수확 시기를 정합니다.'],
+   point:'후지계 가운데 착색이 앞서는 만생종으로, 상품성과 선물용 적합성이 큽니다. 10월 하순 수확 뒤 저장해 겨울~이듬해 초까지 출하를 이어 가려는 과원에 잘 맞습니다.'},
+  {name:'미야비', sort:'만생종', tag:'아삭한 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~17', acid:'0.40', keep:'상', shape:'원~장원형 · 농홍색 줄무늬', color:'#9b2b25', img:'assets/variety-miyabi.jpg',
+   notes:['후지계 품종, 착색이 우수','아삭한 식감과 높은 당도'],
+   traits:['후지 착색계 변이 품종으로, 꼬리까지 이어지는 줄무늬가 고르게 들어 자연 착색이 잘 됩니다.',
+     '중·저지대에서도 착색이 우수해 반사필름 없이 색을 낼 수 있는 편입니다.',
+     '과육이 단단하고 과즙이 많아 아삭한 씹는 맛이 좋으며, 단맛 뒤에 산미가 살아 있습니다(산도 0.40%).',
+     '저장성이 좋아 10월 하순 수확 후 겨울~이듬해까지 나눠 출하할 수 있습니다.',
+     '후지계끼리는 수분이 잘 되지 않으므로 다른 계통의 개화기 맞는 수분수 품종이 필요합니다.',
+     '해가 덥거나 저지대에서는 색이 늦게 오를 수 있어 일교차·고도를 확인하고 수관 채광을 관리합니다.'],
+   point:'단단하고 아삭한 과육과 높은 당도, 고운 착색을 갖춘 만생종입니다. 저장성이 좋아 겨울 이후까지 출하 계획을 세우는 과원과, 맛으로 소비자 직거래를 하려는 과원에 잘 맞습니다.'},
+  {name:'미얀마', sort:'만생종', tag:'대과형 후지계', months:[10], harvest:'10월 하순', weight:'350~400g', brix:'14~16', acid:'0.34', keep:'상', shape:'후지계 원~장원형 · 선명한 줄무늬', color:'#7c1f1b', img:'assets/variety-myanmar.jpg',
+   notes:['후지계 품종, 대과형','맛이 좋고 저장성이 우수'],
+   traits:['후지의 착색계 변이 품종(미야마후지)으로, 유통명 \'미얀마후지\'로도 불리며 줄무늬가 선명하고 착색이 잘 듭니다.',
+     '대과형으로 과실 크기와 균일도가 우수하고 품질이 안정적입니다.',
+     '과육이 아삭하고 과즙이 풍부하며 저장성이 좋아 겨울~이듬해 초까지 나눠 출하할 수 있습니다.',
+     '큰 알이 열리는 만큼 적정 착과량을 지키고 지주·결속을 튼튼히 해 가지에 무리가 가지 않게 합니다.',
+     '후지계끼리는 꽃가루 친화성이 맞지 않아 수분수로 쓸 수 없으므로, 개화기가 맞는 다른 계통의 수분수 품종을 함께 심습니다.',
+     '고온 지역에서도 착색이 잘 되는 편이지만 해·지역에 따라 색과 크기 차이가 있으니 수관 채광과 수세 관리를 함께 봅니다.'],
+   point:'큰 알과 선명한 붉은 줄무늬, 좋은 저장성을 고루 갖춘 후지계 만생종입니다. 대과를 선호하는 선물·도매 시장에 어울리며, 저장해 겨울~이듬해 초까지 나눠 출하하려는 과원에 좋습니다.'}
 ];
 
 const APPLE_SVG = '<svg class="apple" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.2 7.6c1.1-1.7 3-2.1 4.2-1.7.1 1.7-1.1 3-2.6 3.3-.7.1-1.3 0-1.9-.3z" opacity=".75"/><path d="M11.9 8.3c-2.9-2-7 .1-7 4.4 0 4.1 2.7 7.1 4.6 7.1.8 0 1.6-.4 2.4-.4s1.6.4 2.4.4c1.9 0 4.6-3 4.6-7.1 0-4.3-4.1-6.4-7-4.4z"/></svg>';
 
-function card(v){
+function card(v, idx){
   const pos = v.pos ? ` style="object-position:${v.pos}"` : '';
-  return `<article class="vcard" style="--c:${v.color}">
+  return `<article class="vcard" style="--c:${v.color}" role="button" tabindex="0" aria-haspopup="dialog" data-idx="${idx}">
     <figure class="vmedia"><img src="${v.img}" alt="${v.name} 사과" width="800" height="600" loading="lazy" decoding="async"${pos}></figure>
     <div class="vbody">
       <div class="vtop">${APPLE_SVG}
@@ -1019,6 +1168,7 @@ function card(v){
         <div><dt>산도 %</dt><dd>${v.acid}</dd></div>
       </dl>
       <ul class="vnotes">${v.notes.map(n=>`<li>${n}</li>`).join('')}</ul>
+      <span class="vmore"><span>재배 특성 자세히 보기</span><span class="vmore-ar" aria-hidden="true">→</span></span>
     </div>
   </article>`;
 }
@@ -1027,13 +1177,139 @@ const grid = document.getElementById('vgrid');
 const chips = Array.from(document.querySelectorAll('.chip'));
 function render(filter){
   const list = filter === 'all' ? VARIETIES : VARIETIES.filter(v => v.months.includes(Number(filter)));
-  grid.innerHTML = list.map(card).join('');
+  grid.innerHTML = list.map(v => card(v, VARIETIES.indexOf(v))).join('');
 }
 chips.forEach(chip => chip.addEventListener('click', () => {
   chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
   render(chip.dataset.filter);
 }));
 render('all');
+
+/* 품종 상세 모달 (카드 클릭 → 재배 특성·유의점) */
+(function(){
+  const modal = document.getElementById('vmodal');
+  if (!modal) return;
+  const pane = modal.querySelector('.vmodal-pane');
+  const body = document.getElementById('vmBody');
+  let cur = 0, lastFocus = null;
+
+  function renderModal(idx){
+    const n = VARIETIES.length;
+    cur = (idx % n + n) % n;
+    const v = VARIETIES[cur];
+    const prev = VARIETIES[(cur - 1 + n) % n];
+    const next = VARIETIES[(cur + 1) % n];
+    const pos = v.pos ? ` style="object-position:${v.pos}"` : '';
+    body.style.setProperty('--c', v.color);
+    body.innerHTML = `
+      <div class="vm-hero">
+        <div class="vm-hero-txt">
+          <span class="vm-badge">${v.sort}</span>
+          <h3 id="vmName">${v.name}</h3>
+          <p class="vm-catch">${v.tag}</p>
+        </div>
+        <figure class="vm-photo"><img src="${v.img}" alt="${v.name} 사과" width="800" height="600" decoding="async"${pos}></figure>
+      </div>
+      <div class="vm-main">
+        <dl class="vm-specs">
+          <div><dt>수확 시기</dt><dd>${v.harvest}</dd></div>
+          <div><dt>과중</dt><dd>${v.weight}</dd></div>
+          <div><dt>당도 °Bx</dt><dd>${v.brix}</dd></div>
+          <div><dt>산도 %</dt><dd>${v.acid}</dd></div>
+          <div><dt>저장성</dt><dd>${v.keep}</dd></div>
+          <div><dt>과형 · 과피색</dt><dd>${v.shape}</dd></div>
+        </dl>
+        <section class="vm-sec">
+          <p class="vm-kicker">재배 포인트</p>
+          <h4>재배적 특성 및 유의점</h4>
+          <ul class="vm-traits">${v.traits.map(t => `<li>${t}</li>`).join('')}</ul>
+        </section>
+        <section class="vm-sec vm-advice">
+          <h4>추천 재배 포인트 · 시장성</h4>
+          <p>${v.point}</p>
+        </section>
+        <div class="vm-foot">
+          <div class="vm-nav">
+            <button type="button" data-vnav="-1" aria-label="이전 품종 ${prev.name}"><span aria-hidden="true">←</span><span>이전</span><b>${prev.name}</b></button>
+            <button type="button" data-vnav="1" aria-label="다음 품종 ${next.name}"><b>${next.name}</b><span>다음</span><span aria-hidden="true">→</span></button>
+          </div>
+          <a class="vm-call" href="tel:01026982349">📞 010-2698-2349 문의하기</a>
+        </div>
+      </div>`;
+    body.scrollTop = 0;
+  }
+
+  function lockScroll(on){
+    const root = document.documentElement;
+    const sbw = window.innerWidth - root.clientWidth;
+    if (on){
+      root.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight = sbw > 0 ? sbw + 'px' : '';
+    } else {
+      root.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+  }
+
+  function openModal(idx){
+    lastFocus = document.activeElement;
+    renderModal(idx);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    lockScroll(true);
+    requestAnimationFrame(() => { try { pane.focus({preventScroll:true}); } catch(e){ pane.focus(); } });
+  }
+
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    lockScroll(false);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  grid.addEventListener('click', (e) => {
+    const c = e.target.closest ? e.target.closest('.vcard') : null;
+    if (c) openModal(Number(c.dataset.idx));
+  });
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const c = e.target.closest ? e.target.closest('.vcard') : null;
+    if (!c) return;
+    e.preventDefault();
+    openModal(Number(c.dataset.idx));
+  });
+
+  modal.addEventListener('click', (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    if (t.closest('[data-vclose]') || t === modal){
+      closeModal();
+      return;
+    }
+    const nav = t.closest('[data-vnav]');
+    if (nav){
+      renderModal(cur + Number(nav.dataset.vnav));
+      try { pane.focus({preventScroll:true}); } catch(err){}
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape'){ e.preventDefault(); closeModal(); return; }
+    if (e.key === 'Tab'){
+      const f = Array.from(pane.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === pane)){
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last){
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+})();
 
 /* 히어로 사진 슬라이드 */
 (function(){
