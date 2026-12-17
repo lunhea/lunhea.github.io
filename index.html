@@ -140,14 +140,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- hero (photo carousel) ---------- */
 .hero{position:relative;overflow:hidden;background:var(--oat);color:var(--ot-ink);min-height:clamp(540px,68vh,700px);display:flex;align-items:center}
 .hero-slides{
-  position:absolute;inset:0 0 0 auto;width:min(64%,1320px);z-index:0;
+  position:absolute;inset:0 0 0 auto;width:min(64%,1320px);z-index:0;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 9%,#000 26%);
 }
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
-.slide.is-active{opacity:1}
+/* 옆으로 넘어가는 트랙: 슬라이드가 가로로 나열되고 트랙이 왼쪽으로 이동한다 */
+.hero-track{display:flex;height:100%;width:100%;transform:translate3d(-100%,0,0);
+  transition:transform .9s cubic-bezier(.72,.02,.24,1);will-change:transform}
+.hero-track.no-anim{transition:none}
+.slide{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden}
 .slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
 .slide.is-active img{animation:heroZoom 9s ease-out forwards}
+/* 모션 줄이기 설정: 옆으로 밀지 않고 부드럽게 겹쳐 넘긴다(자동 넘김은 그대로) */
+.hero-slides.fade-mode .hero-track{display:block;transform:none!important;transition:none}
+.hero-slides.fade-mode .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.hero-slides.fade-mode .slide.is-active{opacity:1}
 .slide img.p1{object-position:center 58%}
 .slide img.p2{object-position:center 46%}
 .slide img.p3{object-position:center 52%}
@@ -233,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (prefers-reduced-motion: reduce){
   .slide.is-active img{animation:none}
-  .slide{transition:opacity .2s linear}
+  .hero-track{transition-duration:.45s}
 }
 
 /* ---------- facts strip ---------- */
@@ -676,11 +683,13 @@ details.privacy p{margin-top:12px;font-size:12px;line-height:1.9;color:rgba(246,
   <!-- HERO -->
   <section class="hero" aria-label="농원 사진">
     <div class="hero-slides" aria-hidden="true">
-      <div class="slide is-active"><img class="p1" src="assets/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high"></div>
-      <div class="slide"><img class="p2" src="assets/fruit-branch.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p3" src="assets/field-rows.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p4" src="assets/sapling-load.jpg" alt="" width="900" height="1200" loading="lazy"></div>
-      <div class="slide"><img class="p5" src="assets/hero-portrait.jpg" alt="" width="760" height="1004" loading="lazy"></div>
+      <div class="hero-track">
+        <div class="slide is-active"><img class="p1" src="assets/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high"></div>
+        <div class="slide"><img class="p2" src="assets/fruit-branch.jpg" alt="" width="900" height="1200" decoding="async"></div>
+        <div class="slide"><img class="p3" src="assets/field-rows.jpg" alt="" width="900" height="1200" decoding="async"></div>
+        <div class="slide"><img class="p4" src="assets/sapling-load.jpg" alt="" width="900" height="1200" decoding="async"></div>
+        <div class="slide"><img class="p5" src="assets/hero-portrait.jpg" alt="" width="760" height="1004" decoding="async"></div>
+      </div>
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-in">
@@ -1396,43 +1405,146 @@ render('all');
   });
 })();
 
-/* 히어로 사진 슬라이드 */
+/* 히어로 사진 슬라이드 — 클릭 없이 옆으로 자동 슬라이딩 */
 (function(){
   const hero = document.querySelector('.hero');
   if (!hero) return;
-  const slides = Array.from(hero.querySelectorAll('.slide'));
+  const viewport = hero.querySelector('.hero-slides');
+  const track = hero.querySelector('.hero-track');
   const dots = Array.from(hero.querySelectorAll('.dot'));
   const cap = hero.querySelector('.hero-cap');
   const CAPS = ['경산 우리농원 묘목밭 · 2026. 11.','익어가는 사과 · 2026. 9.','지주를 세운 과원 · 2026. 11.','상차를 마친 묘목 · 2026. 3.','묘목밭과 마을 · 2026. 10.'];
-  if (slides.length < 2 || !dots.length) return;
+  if (!viewport || !track || !dots.length) return;
+  const real = Array.from(track.querySelectorAll('.slide'));
+  const n = real.length;
+  if (n < 2) return;
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let i = 0, timer = null;
-  const show = (n) => {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((s,k)=>s.classList.toggle('is-active', k === i));
-    dots.forEach((d,k)=>{ d.classList.toggle('is-active', k === i); d.setAttribute('aria-pressed', String(k === i)); });
-    if (cap){
-      const at = i;
-      setTimeout(() => { if (at === i) cap.textContent = CAPS[at] || ''; }, 420);
+  const INTERVAL = 3800;            // 3.8초마다 자동으로 다음 사진
+  const DUR_OK = 900, DUR_LOW = 450; // CSS 의 .hero-track transition 과 맞춘다
+
+  /* 5→1 로 넘어갈 때 4칸 되감지 않게, 양 끝에 같은 사진의 복제본을 둔다.
+     위치 0 = 마지막 복제, 1~n = 실제 슬라이드, n+1 = 처음 복제 */
+  const firstClone = real[0].cloneNode(true);
+  const lastClone = real[n - 1].cloneNode(true);
+  [firstClone, lastClone].forEach(c => { c.classList.remove('is-active'); c.setAttribute('aria-hidden','true'); });
+  track.appendChild(firstClone);
+  track.insertBefore(lastClone, real[0]);
+  const cells = Array.from(track.children);
+
+  let pos = 1;          // 트랙상 위치
+  let timer = null;
+  let capTimer = null;
+  let normTimer = null;
+
+  const logical = (p) => ((p - 1) % n + n) % n;   // 트랙 위치 → 실제 사진 번호
+  const dur = () => (reduce.matches ? DUR_LOW : DUR_OK);
+
+  function paint(withAnim){
+    if (withAnim){
+      track.style.transform = `translate3d(${-pos * 100}%,0,0)`;
+    } else {
+      track.classList.add('no-anim');
+      track.style.transform = `translate3d(${-pos * 100}%,0,0)`;
+      void track.offsetWidth;            // 스타일을 먼저 확정시켜야 순간이동이 된다
+      track.classList.remove('no-anim');
     }
-  };
+  }
+
+  function sync(withMotion){
+    const li = logical(pos);
+    cells.forEach((s, k) => s.classList.toggle('is-active', k === pos));
+    dots.forEach((d, k) => {
+      d.classList.toggle('is-active', k === li);
+      d.setAttribute('aria-pressed', String(k === li));
+    });
+    if (cap){
+      const at = li;
+      clearTimeout(capTimer);
+      if (withMotion === false){ cap.textContent = CAPS[at] || ''; }
+      else {
+        capTimer = setTimeout(() => { if (at === logical(pos)) cap.textContent = CAPS[at] || ''; }, Math.round(dur() * 0.34));
+      }
+    }
+  }
+
+  /* 복제 구간에 들어갔으면, 같은 그림의 실제 슬라이드로 조용히 되돌린다 */
+  function normalize(){
+    clearTimeout(normTimer);
+    if (pos > n) pos = 1;
+    else if (pos < 1) pos = n;
+    else return;
+    paint(false);
+    sync(false);
+  }
+
+  function go(delta){
+    pos += delta;
+    paint(true);
+    sync();
+    if (pos > n || pos < 1){
+      clearTimeout(normTimer);
+      normTimer = setTimeout(normalize, dur() + 140);
+    }
+  }
+
+  function goTo(k){
+    const target = ((k % n) + n) % n;
+    if (target === logical(pos)) return;
+    pos = target + 1;
+    if (reduce.matches){ paint(false); sync(false); }
+    else { paint(true); sync(); }
+  }
+
+  function step(delta){
+    if (reduce.matches){
+      // 모션 줄이기: 옆으로 밀지 않고 겹쳐 넘긴다
+      let li = logical(pos) + delta;
+      li = ((li % n) + n) % n;
+      pos = li + 1;
+      sync();
+      return;
+    }
+    go(delta);
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    normalize();
+  });
+
   const stop = () => { if (timer){ clearInterval(timer); timer = null; } };
-  const start = () => { if (reduce.matches) return; stop(); timer = setInterval(() => show(i + 1), 4800); };
-  dots.forEach((d,k)=>d.addEventListener('click', () => { show(k); if (!hero.matches(':hover')) start(); }));
-  hero.addEventListener('pointerenter', stop);
-  hero.addEventListener('pointerleave', start);
+  const start = () => { stop(); timer = setInterval(() => step(1), INTERVAL); };
+  const restart = () => { start(); };   // 점·스와이프 뒤에도 자동 슬라이딩 계속
+
+  dots.forEach((d, k) => d.addEventListener('click', () => { goTo(k); restart(); }));
+
+  /* 마우스가 히어로 위에 있어도 멈추지 않는다(PC 자동 슬라이딩). 키보드 초점만 잠시 멈춤 */
   hero.addEventListener('focusin', stop);
   hero.addEventListener('focusout', start);
+
   let x0 = null, y0 = null;
   hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
   hero.addEventListener('touchend', (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(i + (dx < 0 ? 1 : -1)); start(); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); restart(); }
     x0 = null;
   }, {passive:true});
+
+  function applyMode(){
+    viewport.classList.toggle('fade-mode', reduce.matches);
+    if (reduce.matches) pos = logical(pos) + 1;
+    paint(false);
+    sync(false);
+  }
+  if (reduce.addEventListener) reduce.addEventListener('change', applyMode);
+  else if (reduce.addListener) reduce.addListener(applyMode);
+
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-  show(0);
+
+  pos = 1;
+  applyMode();
   start();
 })();
 
